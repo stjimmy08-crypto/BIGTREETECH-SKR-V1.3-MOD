@@ -13,6 +13,7 @@ FW=/ruta/a/bigtreetech-touchscreenfirmware-mod
 T="$FW/Copy to SD Card root directory to update/THEME_Unified Menu Material theme/TFT35/bmp"
 python3 tools/parse_menus.py "$FW" menus.json
 python3 tools/conv.py "$T" menus.json icons
+python3 tools/hudify.py icons icons-hud      # iconos en estilo HUD
 python3 tools/build_data.py menus.json icons data.json
 python3 -c "t=open('tools/template.html').read();dr=open('tools/drawblock.js').read();d=open('data.json').read().replace('</','<\\/');open('index.html','w').write(t.replace('__DRAW__',dr).replace('__DATA__',d))"
 ```
